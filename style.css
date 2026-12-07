@@ -1,0 +1,350 @@
+/*
+  DINOMAN — Estilo Floresta Jurássica & Aproveitamento de Tela
+*/
+
+@font-face {
+    font-family: "BDCartoonShoutRegular";
+    src: url("assets/BD_Cartoon_Shout-webfont.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --cor-fundo: #070b0e;
+    --cor-amber: #fbbf24;
+    --cor-labirinto: #166534;
+    --cor-musgo: #4f772d;
+    --cor-texto: #ecf5e4;
+    --cor-apagada: #89a67e;
+    --cor-bife: #ef4444;
+    --cor-osso: #fef3c7;
+
+    --espaco-cabecalho-rodape: 96px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+
+    min-height: 100dvh;
+    padding: 8px 14px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 0%, #1b3113 0%, #0d1a0a 55%, var(--cor-fundo) 100%);
+    color: var(--cor-texto);
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Cabeçalho compacto em barra única para liberar altura máxima ao labirinto */
+#topo {
+    width: min(96vw, calc((100dvh - var(--espaco-cabecalho-rodape)) * 224 / 240));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px;
+    border-bottom: 1px solid rgba(79, 119, 45, 0.35);
+}
+
+#marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+h1 {
+    margin: 0;
+    font-family: "BDCartoonShoutRegular", "Courier New", monospace;
+    font-size: clamp(18px, 2.6vh, 26px);
+    letter-spacing: 3px;
+    color: var(--cor-amber);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5), 0 2px 0 #14532d;
+    white-space: nowrap;
+}
+
+#placar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 22px);
+}
+
+#placar p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.1;
+    color: var(--cor-apagada);
+    text-align: center;
+}
+
+#placar span {
+    display: block;
+    font-size: clamp(14px, 2.2vh, 19px);
+    color: var(--cor-amber);
+    text-shadow: 0 0 8px rgba(251, 191, 36, 0.35);
+    font-variant-numeric: tabular-nums;
+}
+
+#poderes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-poder {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+#badge-bife {
+    border: 1px solid var(--cor-bife);
+    background: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+}
+
+#badge-osso {
+    border: 1px solid var(--cor-amber);
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--cor-osso);
+}
+
+.badge-poder[hidden] {
+    display: none;
+}
+
+#acoes-topo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Botão de som discreto (apenas ícone) na parte de cima */
+.botao-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border: 1px solid rgba(137, 166, 126, 0.35);
+    border-radius: 8px;
+    background: rgba(15, 30, 14, 0.55);
+    color: var(--cor-apagada);
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.botao-icone svg {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+.botao-icone svg[hidden] {
+    display: none;
+}
+
+.botao-icone:hover {
+    color: var(--cor-amber);
+    border-color: rgba(251, 191, 36, 0.6);
+    background: rgba(27, 94, 32, 0.35);
+}
+
+.botao-icone[aria-pressed="false"] {
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+.botao-icone:focus-visible {
+    outline: 2px solid var(--cor-amber);
+    outline-offset: 2px;
+}
+
+#botao-pausa {
+    display: none;
+}
+
+/* Palco central expandido para aproveitar toda a altura/largura útil */
+#palco {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    width: 100%;
+}
+
+#tela {
+    position: relative;
+    line-height: 0;
+}
+
+canvas {
+    display: block;
+    image-rendering: pixelated;
+
+    width: min(96vw, calc((100dvh - var(--espaco-cabecalho-rodape)) * 224 / 240));
+    height: auto;
+
+    border: 3px solid var(--cor-labirinto);
+    border-radius: 6px;
+    box-shadow:
+        0 12px 36px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(27, 94, 32, 0.45);
+
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#camada-mensagem {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    background: rgba(8, 16, 7, 0.84);
+    border-radius: 6px;
+    line-height: 1.4;
+    text-align: center;
+    padding: 20px;
+}
+
+#camada-mensagem[hidden] {
+    display: none;
+}
+
+#mensagem-titulo {
+    margin: 0;
+    font-family: "BDCartoonShoutRegular", "Courier New", monospace;
+    font-size: clamp(22px, 3.6vh, 30px);
+    letter-spacing: 3px;
+    color: var(--cor-amber);
+    text-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
+}
+
+#mensagem-texto {
+    margin: 0;
+    max-width: 380px;
+    font-size: 13px;
+    color: var(--cor-texto);
+}
+
+#aviso {
+    position: absolute;
+    top: 54.5%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    line-height: 1.3;
+    font-family: "BDCartoonShoutRegular", "Courier New", monospace;
+    font-size: clamp(14px, 2.4vh, 20px);
+    letter-spacing: 3px;
+    color: var(--cor-amber);
+    text-shadow: 0 2px 0 #000;
+    pointer-events: none;
+}
+
+#botao-iniciar {
+    padding: 11px 26px;
+    border: 2px solid var(--cor-amber);
+    border-radius: 6px;
+    background: rgba(20, 83, 45, 0.55);
+    color: var(--cor-amber);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+#botao-iniciar:hover {
+    background: var(--cor-amber);
+    color: var(--cor-fundo);
+}
+
+#botao-iniciar:focus-visible {
+    outline: 3px solid var(--cor-musgo);
+    outline-offset: 3px;
+}
+
+#botao-iniciar[hidden] {
+    display: none;
+}
+
+#ajuda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 16px;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--cor-apagada);
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #botao-pausa {
+        display: inline-flex;
+    }
+
+    #ajuda {
+        display: none;
+    }
+
+    :root {
+        --espaco-cabecalho-rodape: 76px;
+    }
+}
+
+@media (max-width: 640px) {
+    #topo {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    #marca {
+        order: 1;
+    }
+
+    #acoes-topo {
+        order: 2;
+    }
+
+    #placar {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    :root {
+        --espaco-cabecalho-rodape: 122px;
+    }
+}

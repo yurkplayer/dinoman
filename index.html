@@ -1,0 +1,83 @@
+<!--
+  DINOMAN
+
+  Versão pré-histórica inspirada no easy-pacman e no GDD DINOMAN:
+  controle um T-Rex pelo labirinto jurássico, colete bolinhas, ossos
+  (velocidade extra) e bifes (poder para devorar os velociraptores).
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DINOMAN</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <header id="topo">
+        <div id="marca">
+            <h1>DINOMAN</h1>
+            <div id="poderes" aria-live="polite">
+                <span id="badge-bife" class="badge-poder" hidden>Bife: <strong id="tempo-bife">0.0s</strong></span>
+                <span id="badge-osso" class="badge-poder" hidden>Turbo: <strong id="tempo-osso">0.0s</strong></span>
+            </div>
+        </div>
+
+        <div id="placar">
+            <p>Pontos <span id="pontos">0</span></p>
+            <p>Recorde <span id="recorde">0</span></p>
+            <p>Vidas <span id="vidas">3</span></p>
+            <p>Fase <span id="fase">1</span></p>
+        </div>
+
+        <div id="acoes-topo">
+            <button id="botao-pausa" class="botao-icone" type="button" aria-label="Pausar jogo" title="Pausar (P)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+            </button>
+            <button id="botao-som" class="botao-icone" type="button" aria-pressed="true" aria-label="Desligar som" title="Som: ligado">
+                <svg id="icone-som-ligado" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M19.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <svg id="icone-som-desligado" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                    <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                    <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="palco">
+        <div id="tela">
+            <!-- 28 x 30 casas de 8 pixels lógicos, renderizadas em escala 4x (896x960) para nitidez em telas grandes. -->
+            <canvas id="jogo" width="896" height="960">
+                Seu navegador não suporta canvas.
+            </canvas>
+
+            <p id="aviso" role="status" hidden></p>
+
+            <div id="camada-mensagem" aria-live="polite">
+                <p id="mensagem-titulo"></p>
+                <p id="mensagem-texto"></p>
+                <button id="botao-iniciar" type="button">Iniciar</button>
+            </div>
+        </div>
+    </main>
+
+    <p id="ajuda">
+        <span>Setas ou WASD: mover</span>
+        <span>P: pausar</span>
+        <span>H: alvos</span>
+        <span>Bife: comer raptores</span>
+        <span>Osso: +pontos e velocidade</span>
+    </p>
+</body>
+
+</html>
